@@ -23,65 +23,65 @@
   <div id="book"></div>
 
   <script src="./page-flip.browser.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script>
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+  async function makeFlipbook() {
+    const pdf = await pdfjsLib.getDocument("./Uscita_12-26.pdf").promise;
+
+    // Use the first page to set the book's page proportions.
+    const firstPage = await pdf.getPage(1);
+    const baseViewport = firstPage.getViewport({ scale: 1 });
+    const flipWidth = 400;
+    const flipHeight = Math.round(
+      flipWidth * baseViewport.height / baseViewport.width
+    );
+
+    const images = [];
+
+    // Render each PDF page to a high-resolution PNG image.
+    const renderScale = 2.5;
+
+    for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
+      const page = await pdf.getPage(pageNumber);
+      const viewport = page.getViewport({ scale: renderScale });
+
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.ceil(viewport.width);
+      canvas.height = Math.ceil(viewport.height);
+
+      const context = canvas.getContext("2d", { alpha: false });
+      context.fillStyle = "#ffffff";
+      context.fillRect(0, 0, canvas.width, canvas.height);
+
+      await page.render({
+        canvasContext: context,
+        viewport
+      }).promise;
+
+      images.push(canvas.toDataURL("image/png"));
+    }
+
     const book = new St.PageFlip(document.getElementById("book"), {
-      width: 1414,
-      height: 2000,
+      width: flipWidth,
+      height: flipHeight,
       size: "stretch",
       minWidth: 280,
-      maxWidth: 1414,
-      minHeight: 396,
-      maxHeight: 2000,
+      maxWidth: 800,
+      minHeight: Math.round(280 * flipHeight / flipWidth),
+      maxHeight: Math.round(800 * flipHeight / flipWidth),
       showCover: true,
       autoSize: true
     });
 
-book.loadFromImages([
-  "./pagine/1.png",
-  "./pagine/2.png",
-  "./pagine/3.png",
-  "./pagine/4.png",
-  "./pagine/5.png",
-  "./pagine/6.png",
-  "./pagine/7.png",
-  "./pagine/8.png",
-  "./pagine/9.png",
-  "./pagine/10.png",
-  "./pagine/11.png",
-  "./pagine/12.png",
-  "./pagine/13.png",
-  "./pagine/14.png",
-  "./pagine/15.png",
-  "./pagine/16.png",
-  "./pagine/17.png",
-  "./pagine/18.png",
-  "./pagine/19.png",
-  "./pagine/20.png",
-  "./pagine/21.png",
-  "./pagine/22.png",
-  "./pagine/23.png",
-  "./pagine/24.png",
-  "./pagine/25.png",
-  "./pagine/26.png",
-  "./pagine/27.png",
-  "./pagine/28.png",
-  "./pagine/29.png",
-  "./pagine/30.png",
-  "./pagine/31.png",
-  "./pagine/32.png",
-  "./pagine/33.png",
-  "./pagine/34.png",
-  "./pagine/35.png",
-  "./pagine/36.png",
-  "./pagine/37.png",
-  "./pagine/38.png",
-  "./pagine/39.png",
-  "./pagine/40.png",
-  "./pagine/41.png",
-  "./pagine/42.png",
-  "./pagine/43.png",
-  "./pagine/44.png"
-]);
-  </script>
+    book.loadFromImages(images);
+  }
+
+  makeFlipbook().catch(error => {
+    console.error("Could not load the PDF flipbook:", error);
+  });
+</script>
 </body>
 </html>
