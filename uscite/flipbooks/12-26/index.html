@@ -36,51 +36,23 @@
 
     const images = [];
     const renderScale = 2.5;
-    let flipWidth = 400;
+    const flipWidth = 400;
     let flipHeight;
 
     for (const file of pdfFiles) {
       const url = new URL(file, document.baseURI);
       console.log("Trying PDF:", url.href);
-    
+
       const response = await fetch(url);
       console.log("PDF response:", response.status, response.url);
-    
+
       if (!response.ok) {
         throw new Error(`Could not fetch ${url.href}: HTTP ${response.status}`);
       }
-    
+
       const pdf = await pdfjsLib.getDocument({
         data: await response.arrayBuffer()
-    }).promise;
-
-  for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
-    const page = await pdf.getPage(pageNumber);
-    const viewport = page.getViewport({ scale: renderScale });
-
-    if (flipHeight === undefined) {
-      const baseViewport = page.getViewport({ scale: 1 });
-      flipHeight = Math.round(
-        flipWidth * baseViewport.height / baseViewport.width
-      );
-    }
-
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.ceil(viewport.width);
-    canvas.height = Math.ceil(viewport.height);
-
-    const context = canvas.getContext("2d", { alpha: false });
-    context.fillStyle = "#fff";
-    context.fillRect(0, 0, canvas.width, canvas.height);
-
-    await page.render({ canvasContext: context, viewport }).promise;
-    images.push(canvas.toDataURL("image/png"));
-  }
-}
-
-      // fine roba nuova
-      
-      const pdf = await pdfjsLib.getDocument(file).promise;
+      }).promise;
 
       for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
         const page = await pdf.getPage(pageNumber);
