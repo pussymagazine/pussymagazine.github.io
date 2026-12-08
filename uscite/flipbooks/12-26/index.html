@@ -24,10 +24,6 @@
 
   <script src="./page-flip.browser.js"></script>
   <script>
-    const img = new Image();
-    img.src = "./pagine/1.png";
-    img.onload = () => console.log(img.naturalWidth, img.naturalHeight);
-    
     const book = new St.PageFlip(document.getElementById("book"), {
       width: 1414,
       height: 2000,
