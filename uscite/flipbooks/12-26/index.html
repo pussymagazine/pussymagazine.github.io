@@ -30,8 +30,7 @@
 
   async function makeFlipbook() {
     const pdf = await pdfjsLib.getDocument("./Uscita_12-26.pdf").promise;
-
-    // Use the first page to set the book's page proportions.
+    
     const firstPage = await pdf.getPage(1);
     const baseViewport = firstPage.getViewport({ scale: 1 });
     const flipWidth = 400;
@@ -39,9 +38,77 @@
       flipWidth * baseViewport.height / baseViewport.width
     );
 
-    const images = [];
+   const pdfFiles = [
+  "./pagine/1.pdf",
+  "./pagine/2.pdf",
+  "./pagine/3.pdf",
+  "./pagine/4.pdf",
+  "./pagine/5.pdf",
+  "./pagine/6.pdf",
+  "./pagine/7.pdf",
+  "./pagine/8.pdf",
+  "./pagine/9.pdf",
+  "./pagine/10.pdf",
+  "./pagine/11.pdf",
+  "./pagine/12.pdf",
+  "./pagine/13.pdf",
+  "./pagine/14.pdf",
+  "./pagine/15.pdf",
+  "./pagine/16.pdf",
+  "./pagine/17.pdf",
+  "./pagine/18.pdf",
+  "./pagine/19.pdf",
+  "./pagine/20.pdf",
+  "./pagine/21.pdf",
+  "./pagine/22.pdf",
+  "./pagine/23.pdf",
+  "./pagine/24.pdf",
+  "./pagine/25.pdf",
+  "./pagine/26.pdf",
+  "./pagine/27.pdf",
+  "./pagine/28.pdf",
+  "./pagine/29.pdf",
+  "./pagine/30.pdf",
+  "./pagine/31.pdf",
+  "./pagine/32.pdf",
+  "./pagine/33.pdf",
+  "./pagine/34.pdf",
+  "./pagine/35.pdf",
+  "./pagine/36.pdf",
+  "./pagine/37.pdf",
+  "./pagine/38.pdf",
+  "./pagine/39.pdf",
+  "./pagine/40.pdf",
+  "./pagine/41.pdf",
+  "./pagine/42.pdf",
+  "./pagine/43.pdf",
+  "./pagine/44.pdf"
+];
 
-    // Render each PDF page to a high-resolution PNG image.
+    const images = [];
+    
+    for (const file of pdfFiles) {
+      const pdf = await pdfjsLib.getDocument(file).promise;
+    
+      for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
+        const page = await pdf.getPage(pageNumber);
+        const viewport = page.getViewport({ scale: 2.5 });
+    
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.ceil(viewport.width);
+        canvas.height = Math.ceil(viewport.height);
+    
+        const context = canvas.getContext("2d", { alpha: false });
+        context.fillStyle = "#fff";
+        context.fillRect(0, 0, canvas.width, canvas.height);
+    
+        await page.render({ canvasContext: context, viewport }).promise;
+        images.push(canvas.toDataURL("image/png"));
+      }
+    }
+    
+    book.loadFromImages(images);
+
     const renderScale = 2.5;
 
     for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
