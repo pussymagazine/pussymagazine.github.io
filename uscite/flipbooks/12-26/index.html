@@ -41,10 +41,26 @@
       height: 100%;
       object-fit: contain;
     }
+    #controls {
+      position: fixed;
+      bottom: 16px;
+      display: flex;
+      gap: 12px;
+    }
+    
+    #controls button {
+      padding: 10px 16px;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
   <div id="book"></div>
+
+  <nav id="controls">
+  <button id="previous" type="button">Previous</button>
+  <button id="next" type="button">Next</button>
+  </nav>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -96,6 +112,14 @@
         display: "double",
         acceleration: true,
         gradients: true
+      });
+
+      document.getElementById("previous").addEventListener("click", () => {
+        $("#book").turn("previous");
+      });
+      
+      document.getElementById("next").addEventListener("click", () => {
+        $("#book").turn("next");
       });
     }
   
