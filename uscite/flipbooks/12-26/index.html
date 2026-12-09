@@ -15,7 +15,6 @@
       min-height: 100%;
       margin: 0;
     }
-
     body {
       min-height: 100vh;
       display: grid;
@@ -23,18 +22,17 @@
       overflow: hidden;
       background: #000;
     }
-
     #book {
+      position: relative;
       width: min(90vw, calc(80vh * 848 / 600));
       aspect-ratio: 848 / 600;
     }
-    
     #book .page {
       width: 50%;
       height: 100%;
+      overflow: hidden;
       background: #fff;
     }
-    
     #book canvas {
       display: block;
       width: 100%;
@@ -47,7 +45,6 @@
       display: flex;
       gap: 12px;
     }
-    
     #controls button {
       padding: 10px 16px;
       cursor: pointer;
@@ -104,14 +101,12 @@
       }
   
       const rect = book.getBoundingClientRect();
-  
+      
       $("#book").turn({
         width: Math.round(rect.width),
         height: Math.round(rect.height),
-        autoCenter: true,
         display: "double",
-        acceleration: true,
-        gradients: true
+        autoCenter: true
       });
 
       document.getElementById("previous").addEventListener("click", () => {
